@@ -7,8 +7,13 @@ class profile_impersonate_quicklink extends bb_page_quicklink {
     private $salt_string = 'F3g*$oNGe03hsW:I*ENha9pN';
 
     public function __construct() {
+    	if (isset($_GET['user_id'])) {
+    		$user_id = (int)$_GET['user_id'];
+    	} else {
+    		$user_id = get_current_user_id();
+    	}
         parent::__construct();
-        $this->url = BBCONNECT_IMPERSONATE_URL.'do_impersonation.php?action=impersonate&amp;user_id='.$_GET['user_id'];
+        $this->url = BBCONNECT_IMPERSONATE_URL.'do_impersonation.php?action=impersonate&amp;user_id='.$user_id;
         $this->title = 'Log in as User';
         add_action('wp_footer', array($this, 'bb_impersonation'));
     }
