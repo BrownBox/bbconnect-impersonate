@@ -27,7 +27,8 @@ switch ($action) {
 
         // Set cookie with the info we need
         $current_user = wp_get_current_user();
-        setcookie('wp_bb_admin_user', $current_user->ID.':'.md5($current_user->ID.BBCONNECT_IMPERSONATE_SALT), time()+3600, '/');
+        $cookie_expiration = time() + apply_filters('auth_cookie_expiration', 2*DAY_IN_SECONDS, $user_id, false);
+        setcookie('wp_bb_admin_user', $current_user->ID.':'.md5($current_user->ID.BBCONNECT_IMPERSONATE_SALT), $cookie_expiration, '/');
 
         // Track impersonation start
         $tracking_args['user_id'] = $user_id;
@@ -54,7 +55,7 @@ switch ($action) {
                 $impersonated_user = wp_get_current_user();
 
                 // Clear cookie
-                setcookie('wp_bb_admin_user', '', time()-3600, '/');
+                setcookie('wp_bb_admin_user', '', current_time('timestamp')-DAY_IN_SECONDS, '/');
 
                 // Log admin user back in
                 wp_set_current_user($user_id);
